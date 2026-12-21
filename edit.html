@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Dashboard · Keshav</title>
+<link rel="icon" href="images/favicon.svg"><link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/editor.css">
+</head>
+<body>
+<header><h1>Dashboard</h1>
+<div class="row"><button id="export">Export data.js</button><button id="backup">Export JSON backup</button><label class="btn">Import JSON<input type="file" id="import" accept=".json"></label><button id="reset">Reset to default</button></div>
+<p id="msg" role="status"></p>
+<details><summary>How to publish</summary><p>1. Press Export data.js. 2. On github.com open your repo, then the data folder. 3. Add file → Upload files, choose the file (it must be named exactly data.js), then Commit changes. 4. Wait a few minutes and reload your site. Upload pictures to images/games or images/projects and type the path, such as images/games/sekiro.jpg.</p><p>Everything you export becomes public, so never type passwords or tokens here. Drafts stay in this browser only.</p></details></header>
+<main><form id="form"></form><iframe id="preview" src="index.html?preview" title="Live preview"></iframe></main>
+<script src="data/data.js"></script><script src="js/editor.js"></script>
+</body></html>

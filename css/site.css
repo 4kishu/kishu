@@ -1,0 +1,22 @@
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+header{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:.9rem 5vw;background:var(--bg);border-bottom:1px solid var(--line)}
+.logo{color:var(--text);text-decoration:none}.logo b{color:var(--accent)}
+nav{display:flex;gap:1.25rem}nav a{color:var(--dim);text-decoration:none}nav a:hover{color:var(--accent)}
+#menu{display:none}
+section,footer{max-width:1100px;margin:auto;padding:5rem 5vw}
+#hero{min-height:75vh;display:flex;flex-direction:column;justify-content:center}
+h1{font-size:clamp(3.5rem,13vw,8rem)}h2{font-size:2rem;margin-bottom:1.5rem}
+.tag{font:500 clamp(1.3rem,3vw,2rem) 'Space Grotesk';color:var(--accent)}
+.two,.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.grid .card{transition:transform .2s,border-color .2s;animation:in .4s}.grid .card:hover{transform:translateY(-4px);border-color:var(--accent)}
+.shot{aspect-ratio:16/9;display:grid;place-items:center;border:1px dashed var(--line);border-radius:6px;margin-bottom:.8rem;overflow:hidden;color:var(--dim)}
+.shot img{width:100%;height:100%;object-fit:cover}
+pre{white-space:pre-wrap;color:var(--accent);font-size:.85rem}
+#valorant{margin-bottom:1rem}
+[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+ol{list-style:none;border-left:1px solid var(--line)}li{padding:0 0 1.5rem 1.25rem}
+.ph{color:var(--dim);border-bottom:1px dashed var(--dim)}
+.ticker{overflow:hidden;white-space:nowrap;border-block:1px solid var(--line);padding:.7rem 0;color:var(--dim)}
+#ticker{display:inline-block;animation:tick 35s linear infinite}#ticker span{padding-right:3rem}.ticker:hover #ticker{animation-play-state:paused}
+@keyframes tick{to{transform:translateX(-50%)}}@keyframes in{from{opacity:0;transform:translateY(12px)}}
+@media(max-width:800px){.js #menu{display:block}.js nav{display:none;width:100%;flex-direction:column;padding-top:1rem}.js nav.open{display:flex}nav{flex-wrap:wrap}}
