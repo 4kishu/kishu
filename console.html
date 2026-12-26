@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src https://api.github.com; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex,nofollow"><title>Console</title><link rel="icon" href="images/favicon.svg"><link rel="stylesheet" href="css/console.css">
+</head><body>
+<section id="gate"><h1>Console</h1>
+<p>Paste a fine-grained GitHub token for <b>4kishu/kishu</b>. It stays in this tab's memory only and is cleared when you disconnect or close the page.</p>
+<label>Token<input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_..."></label>
+<button id="connect">Connect</button>
+<details><summary>How to create the token safely</summary><ol>
+<li>GitHub → Settings → Developer settings → Personal access tokens → <b>Fine-grained tokens</b> → Generate new token.</li>
+<li>Resource owner: 4kishu. Expiration: 30 days is a good choice.</li>
+<li>Repository access: <b>Only select repositories</b> → kishu.</li>
+<li>Repository permissions: set <b>Contents</b> to <b>Read and write</b>. Leave everything else alone (GitHub adds read-only Metadata automatically).</li>
+<li>Generate, copy it once and paste it here. Never share it, save it in a file or commit it. Revoke it from the same GitHub page when you are done.</li></ol></details></section>
+<div id="dash" hidden>
+<header><strong>Console</strong><span id="dirty"></span>
+<button id="save" class="primary">Save to GitHub</button><button id="export">Export JSON</button><label class="btn">Import JSON<input id="import" type="file" accept=".json,application/json"></label><button id="reload">Reload from GitHub</button><button id="reset">Reset</button><button id="disconnect">Disconnect</button></header>
+<nav id="tabs"></nav>
+<main><form id="form"></form><iframe id="preview" title="Live preview"></iframe></main></div>
+<p id="msg" role="status"></p>
+<script src="js/console.js"></script>
+</body></html>

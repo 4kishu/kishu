@@ -2,23 +2,20 @@
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const txt = v => /^\[.*\]$/.test(v) ? `<span class="ph">${esc(v)}</span>` : esc(v);
 const safe = u => /^(https?:|mailto:)/i.test(u) ? u : '';
+const img = s => (/^images\/[\w\-./]+$/.test(s) && !s.includes('..')) || (window.__preview && /^data:image\/(webp|jpeg|png);base64,[\w+/=]+$/.test(s));
 const $ = id => document.getElementById(id);
-const shot = (src, alt) => `<div class="shot">${src ? `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy">` : 'Image placeholder'}</div>`;
 window.render = d => {
   const p = d.profile, v = d.valorant;
   document.querySelectorAll('[data-f]').forEach(e => e.innerHTML = txt(p[e.dataset.f]));
-  const links = d.links.map(l => l.url.startsWith('copy:')
+  $('handle').textContent = p.handle ? `(@${p.handle})` : '';
+  $('portrait').innerHTML = img(p.image) ? `<img src="${esc(p.image)}" alt="Photo of ${esc(p.name)}" loading="lazy">` : '';
+  const links = d.links.map(l => /^copy:./.test(l.url)
     ? `<button data-copy="${esc(l.url.slice(5))}">${esc(l.label)}: ${esc(l.url.slice(5))} (copy)</button>`
-    : safe(l.url) ? `<a class="btn" href="${esc(l.url)}">${esc(l.label)}</a>` : '').join('');
+    : safe(l.url) ? `<a class="btn" href="${esc(l.url)}" rel="noopener">${esc(l.label)}</a>` : '').join('');
   document.querySelectorAll('[data-links]').forEach(e => e.innerHTML = links);
-  $('terminal').textContent = '$ cat player.json\n' + JSON.stringify({name:p.name, handle:p.handle, location:p.location, education:p.education, valorant:v.rank}, null, 2);
-  $('projectList').innerHTML = d.projects.map(x => `<article class="card">${shot(x.image, 'Screenshot of ' + x.title)}<small>${esc(x.status)}</small><h3>${txt(x.title)}</h3><p>${txt(x.description)}</p><small>${txt(x.tech)}</small>${safe(x.repo) ? `<p><a href="${esc(x.repo)}">GitHub repository</a></p>` : ''}</article>`).join('');
-  $('skillList').innerHTML = [...new Set(d.skills.map(s => s.category))].map(c => `<div class="card"><h3>${txt(c)}</h3>${d.skills.filter(s => s.category === c).map(s => `<p>${txt(s.name)} · <small>${esc(s.level)}</small></p>`).join('')}</div>`).join('');
-  $('valorant').innerHTML = `<small>Valorant competitive</small><h3>${txt(v.rank)} · ${txt(v.server)}</h3><p>Peak: ${txt(v.peak)} · Role: ${txt(v.role)} · Agents: ${txt(v.agents)}</p>`;
-  $('gameList').innerHTML = d.games.map(g => `<article class="card" data-status="${esc(g.status)}">${shot(g.image, g.title + ' artwork')}<small>${g.status === 'Not set' ? 'Status not set' : esc(g.status)} · ${txt(g.genre)}</small><h3>${txt(g.title)}</h3><p>${txt(g.note)}</p><small>Rating: ${g.rating ? esc(g.rating) + '/10' : 'not rated'}${g.achievements ? ' · ' + esc(g.achievements) : ''}</small></article>`).join('');
-  $('journeyList').innerHTML = d.journey.map(j => `<li><small>${txt(j.when)} · ${esc(j.type)}</small><h3>${txt(j.title)}</h3><p>${txt(j.detail)}</p></li>`).join('');
-  $('currentList').innerHTML = d.currently.map(c => `<div class="card"><dt>${txt(c.label)}</dt><dd>${txt(c.value)}</dd></div>`).join('');
-  const t = d.games.map(g => `<span>${esc(g.title)}${g.status === 'Not set' ? '' : ' · ' + esc(g.status)}</span>`).join('');
-  $('ticker').innerHTML = t + t;
+  const rows = [['Current rank', v.rank], ['Peak rank', v.peak], ['Server', v.server], ['Main agents', v.agents], ['Role', v.role]];
+  $('vList').innerHTML = rows.filter(r => r[1]).map(r => `<div><dt>${r[0]}</dt><dd>${txt(r[1])}</dd></div>`).join('');
+  $('vExtra').innerHTML = txt(v.extra);
+  $('gameList').innerHTML = d.games.map(g => `<article class="game" data-status="${esc(g.status)}">${img(g.image) ? `<img class="cover" src="${esc(g.image)}" alt="${esc(g.title)} cover art" loading="lazy">` : `<div class="cover" aria-hidden="true">${esc([...g.title][0] || '?')}</div>`}<div class="body">${g.status ? `<span class="chip">${esc(g.status)}</span>` : ''}<h3>${esc(g.title)}</h3>${g.note ? `<p>${esc(g.note)}</p>` : ''}</div></article>`).join('');
 };
 })();

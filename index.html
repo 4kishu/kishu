@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Keshav · Gamer. Future Engineer.</title>
-<meta name="description" content="Keshav's portfolio from New Delhi: projects, tech stack, games and the road to Electrical Engineering.">
+<title>Keshav · New Delhi, India</title>
+<meta name="description" content="Keshav's personal website: about me, my game library, my Valorant profile and how to reach me.">
 <link rel="canonical" href="https://kishu.2bd.net/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://kishu.2bd.net/">
-<meta property="og:title" content="Keshav · Gamer. Future Engineer."><meta property="og:description" content="Projects, games and engineering goals.">
+<meta property="og:title" content="Keshav · New Delhi, India"><meta property="og:description" content="My game library, my Valorant profile and a bit about me.">
 <meta property="og:image" content="https://kishu.2bd.net/images/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&family=Space+Mono&display=swap" rel="stylesheet">
@@ -16,20 +16,16 @@
 <a class="skip" href="#main">Skip to content</a>
 <header><a href="#hero" class="logo">keshav<b>_</b></a>
 <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
-<nav id="nav" aria-label="Main"><a href="#about">About</a><a href="#projects">Projects</a><a href="#stack">Stack</a><a href="#gaming">Gaming</a><a href="#journey">Journey</a><a href="#currently">Currently</a><a href="#contact">Contact</a></nav></header>
+<nav id="nav" aria-label="Main"><a href="#about">About</a><a href="#gaming">Gaming</a><a href="#valorant">Valorant</a><a href="#contact">Contact</a></nav></header>
 <main id="main">
-<section id="hero"><p class="mono" data-f="location">New Delhi, India</p><h1 data-f="name">Keshav</h1><p class="tag" data-f="tagline">Gamer. Future Engineer.</p><p data-f="intro">Aiming for Electrical Engineering.</p><div class="row" data-links></div></section>
-<div class="ticker" aria-hidden="true"><div id="ticker"></div></div>
-<section id="about"><h2>About me</h2><div class="two"><div><p data-f="about"></p><p data-f="hobbies"></p></div><pre class="card" id="terminal"></pre></div></section>
-<section id="projects"><h2>Projects</h2><div class="grid" id="projectList"></div></section>
-<section id="stack"><h2>Tech stack</h2><div class="grid" id="skillList"></div></section>
-<section id="gaming"><h2>Gaming</h2><div class="card" id="valorant"></div>
-<div class="row" id="filters" role="group" aria-label="Filter games"><button aria-pressed="true">All</button><button aria-pressed="false">Completed</button><button aria-pressed="false">Playing</button><button aria-pressed="false">Backlog</button></div>
-<div class="grid" id="gameList"></div><p id="empty" hidden>Nothing here yet.</p></section>
-<section id="journey"><h2>Journey</h2><ol id="journeyList"></ol></section>
-<section id="currently"><h2>Currently</h2><dl class="grid" id="currentList"></dl></section>
-<section id="contact"><h2>Let's talk</h2><p>Want to play something, talk games or say hi?</p><div class="row" data-links><a class="btn" href="mailto:kishufps@gmail.com">Email</a></div><p id="status" role="status"></p></section>
+<section id="hero"><p class="mono loc" data-f="location">New Delhi, India</p><h1 data-f="name">Keshav</h1><i class="rule"></i><p class="intro" data-f="intro"></p></section>
+<section id="about"><h2>About me</h2><div class="two"><div><p data-f="about"></p><p data-f="hobbies"></p></div><div id="portrait"></div></div></section>
+<section id="gaming"><h2>Game library</h2>
+<div class="row" id="filters" role="group" aria-label="Filter games"><button aria-pressed="true">All</button><button aria-pressed="false">Completed</button><button aria-pressed="false">Playing</button><button aria-pressed="false">Retired</button></div>
+<div class="games" id="gameList"></div><p id="empty" role="status" hidden>No games with this status yet.</p></section>
+<section id="valorant"><h2>Valorant</h2><div class="card"><dl id="vList"></dl><p id="vExtra"></p></div></section>
+<section id="contact"><h2>Contact</h2><p>Say hi, or let's queue up.</p><div class="row" data-links></div><p id="status" role="status"></p></section>
 </main>
-<footer>© 2026 Keshav · <a href="#hero">Back to top</a></footer>
+<footer>© 2026 <span data-f="name">Keshav</span> <span id="handle"></span> · <a href="#hero">Back to top</a></footer>
 <script src="data/data.js"></script><script src="js/render.js"></script><script src="js/site.js"></script>
 </body></html>
