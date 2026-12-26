@@ -1,14 +1,79 @@
 window.SITE_DATA = {
- "profile":{"name":"Keshav","handle":"Keshav","location":"New Delhi, India","intro":"[Write a short introduction about yourself]","about":"[Tell people more about you]","hobbies":"[Add your interests and hobbies]","image":""},
- "valorant":{"rank":"Platinum II","peak":"[Add peak rank]","server":"Mumbai","agents":"[Add main agents]","role":"[Add preferred role]","extra":""},
- "games":[
-  {"title":"Valorant","status":"","note":"My main competitive game. Grinding ranked almost every night.","image":""},
-  {"title":"Resident Evil 7: Biohazard","status":"","note":"The Baker house still gives me nightmares.","image":""},
-  {"title":"Resident Evil Village","status":"","note":"Perfect storyline. It goes places I did not expect.","image":""},
-  {"title":"Subnautica","status":"","note":"Absolutely beautiful and absolutely terrifying.","image":""},
-  {"title":"Sekiro: Shadows Die Twice","status":"","note":"Hardest game I've played. 100% completion felt incredible.","image":""},
-  {"title":"Doki Doki Literature Club","status":"","note":"Completed questioning everything.","image":""},
-  {"title":"Minecraft","status":"","note":"Mostly PvP servers. Crystal PvP intermediate.","image":""},
-  {"title":"Roblox","status":"","note":"Some of the most creative games, like The Mimic, live here.","image":""}],
- "links":[{"label":"Email","url":"mailto:kishufps@gmail.com"},{"label":"Discord","url":"copy:4kishu"}]
+ "profile": {
+  "name": "Keshav Mishra",
+  "handle": "4kishu",
+  "location": "New Delhi, India",
+  "intro": "Playing games almost everyday",
+  "about": "Nothing to say here.",
+  "hobbies": "",
+  "image": ""
+ },
+ "valorant": {
+  "rank": "Diamond 1",
+  "peak": "Ascendant 2",
+  "server": "Mumbai",
+  "agents": "Jett",
+  "role": "Duelist",
+  "extra": ""
+ },
+ "games": [
+  {
+   "title": "Valorant",
+   "status": "Playing",
+   "note": "My main competitive game. Grinding ranked almost every day.",
+   "image": ""
+  },
+  {
+   "title": "Resident Evil 7: Biohazard",
+   "status": "Completed",
+   "note": "My favourite resident evil",
+   "image": ""
+  },
+  {
+   "title": "Resident Evil Village",
+   "status": "Completed",
+   "note": "Amazing storyline to match with Biohazard",
+   "image": ""
+  },
+  {
+   "title": "Subnautica",
+   "status": "",
+   "note": "Absolutely beautiful and fun to play",
+   "image": ""
+  },
+  {
+   "title": "Sekiro: Shadows Die Twice",
+   "status": "Completed",
+   "note": "Hardest game I've played. ~75 hours playtime",
+   "image": ""
+  },
+  {
+   "title": "Doki Doki Literature Club",
+   "status": "Completed",
+   "note": "THE best VN I've ever played",
+   "image": ""
+  },
+  {
+   "title": "Minecraft",
+   "status": "Retired",
+   "note": "Mostly PvP servers and Crystal PvP",
+   "image": ""
+  },
+  {
+   "title": "Roblox",
+   "status": "Playing",
+   "note": "Some of the most creative games, like The Mimic, AoT:R",
+   "image": ""
+  }
+ ],
+ "links": [
+  {
+   "label": "Email",
+   "url": "mailto:kishufps@gmail.com"
+  },
+  {
+   "label": "Discord",
+   "url": "copy:4kishu"
+  }
+ ]
 };
